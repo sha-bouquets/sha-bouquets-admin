@@ -2,9 +2,14 @@
 const SUPABASE_URL =
   "https://vyrafdvpaumcwszbuigs.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_4ScotQrMGF3HdcxKn6V1ig_n5ZqzYWt";
+const SUPABASE_KEY =
+  "YOUR_EXISTING_PUBLISHABLE_KEY";
 
-window.supabaseClient = window.supabase.createClient(
+if (!window.supabase) {
+  throw new Error("Supabase library failed to load");
+}
+
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
