@@ -9,7 +9,7 @@ if (!window.supabase) {
   throw new Error("Supabase library failed to load");
 }
 
-const supabaseClient = window.supabase.createClient(
+window.supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
