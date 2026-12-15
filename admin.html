@@ -5,42 +5,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHA Bouquets Admin</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-body{font-family:Arial;background:#fff5f7;padding:25px}
-.card{background:white;padding:20px;border-radius:12px;margin:15px 0}
-input,textarea,button{padding:12px;margin:7px;width:90%}
-button{background:#d63384;color:white;border:0;cursor:pointer}
+body {
+  font-family: Arial;
+  background: #fff5f7;
+  padding: 25px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+input, textarea, button {
+  padding: 12px;
+  margin: 7px;
+  width: 90%;
+  box-sizing: border-box;
+}
+
+button {
+  background: #d63384;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#message {
+  color: #d63384;
+  font-weight: bold;
+}
 </style>
 </head>
+
 <body>
 
 <h1>🌸 SHA Bouquets Admin</h1>
 
 <div class="card" id="login">
-<h2>Admin Login</h2>
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="loginAdmin()">Login</button>
-<p id="message"></p>
+  <h2>Admin Login</h2>
+
+  <input id="email" type="email" placeholder="Email">
+
+  <input id="password" type="password" placeholder="Password">
+
+  <button id="loginButton" onclick="loginAdmin()">
+    Login
+  </button>
+
+  <p id="message" role="status" aria-live="polite"></p>
 </div>
 
 <div class="card" id="dashboard" hidden>
-<h2>Add Bouquet</h2>
-<input id="name" placeholder="Bouquet name">
-<textarea id="description" placeholder="Description"></textarea>
-<input id="price" type="number" min="0" step="0.01" placeholder="Price">
-<input id="category" placeholder="Category">
-<input id="tag" placeholder="Tag">
-<input id="image" placeholder="Image URL">
-<button onclick="addProduct()">Add Bouquet</button>
 
-<h2>Products</h2>
-<div id="products"></div>
-<button onclick="logout()">Logout</button>
+  <h2>Add Bouquet</h2>
+
+  <input id="name" placeholder="Bouquet name">
+
+  <textarea id="description" placeholder="Description"></textarea>
+
+  <input id="price" type="number" min="0" step="0.01" placeholder="Price">
+
+  <input id="category" placeholder="Category">
+
+  <input id="tag" placeholder="Tag">
+
+  <input id="image" placeholder="Image URL">
+
+  <button onclick="addProduct()">Add Bouquet</button>
+
+  <h2>Products</h2>
+
+  <div id="products"></div>
+
+  <button onclick="logout()">Logout</button>
+
 </div>
 
+<!-- Load Supabase first -->
 <script src="js/supabase.js"></script>
+
+<!-- Load Admin JavaScript next -->
 <script src="js/admin.js"></script>
+
 </body>
 </html>
